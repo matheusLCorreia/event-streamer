@@ -1,0 +1,20 @@
+services:
+  server:
+    image: zabbix/zabbix-server-pgsql:ubuntu-7.4-latest
+    environment:
+      DB_SERVER_HOST: "192.168.122.1"
+      POSTGRES_USER: matheusco
+      POSTGRES_PASSWORD: 18223005
+    ports:
+      - 10051:10051
+
+  front-end:
+    image: zabbix/zabbix-web-apache-pgsql:ubuntu-7.4-latest
+    environment:
+      DB_SERVER_HOST: "192.168.122.1"
+      POSTGRES_USER: matheusco
+      POSTGRES_PASSWORD: 18223005
+      ZBX_SERVER_HOST: server
+      PHP_TZ: "America/Sao_Paulo"
+    ports:
+      - 8081:8080
